@@ -54,6 +54,7 @@ export default function Focus() {
 
     if (firstRun) {
       setFirstRun(false); // so it doesn't run again
+      setStatus('');
       const now = new Date()
 
       setStartTime(now.toLocaleTimeString('en-US', { hour12: true })); // 8:29:25 PM
@@ -65,10 +66,7 @@ export default function Focus() {
     }
   }
 
-  async function finishTimer() {
-    setIsRunning(false);
-    setFirstRun(true);
-
+  function finishTimer() {
     const now2 = new Date();
 
     setEndTime(now2.toLocaleTimeString('en-US', { hour12: true }));
@@ -81,6 +79,17 @@ export default function Focus() {
       date: ${date},
       duration: ${duration}
     `)
+
+    setStatus("تم الحفظ")
+
+    // Save to DB here
+
+    //================
+    setTitle('');
+    setDuration(0);
+    setLearnt('');
+    setIsRunning(false);
+    setFirstRun(true);
   }
 
   return (
@@ -101,6 +110,8 @@ export default function Focus() {
         <p>الوقت: {duration} ثانية</p>
 
         <button onClick={finishTimer}>انتهيت ✅</button>
+
+        { status && <p className='bg-blue-500 p-3 text-2xl'>{status}</p> }
       </section>
     </main>
   )
