@@ -28,3 +28,17 @@ what can I do?
 * Finish button 
 * The user can write description after clicking Finish (اكتب ما انجزته) and then he clicks finish again to save that in DB 
 * There is a button to show history of daily focus time on homepage.
+
+## goals
+
+- db:
+  - title
+  - descrtipion
+  - finished
+  - tasks (title, finished)
+  - addedAt
+  - updatedAt
+  - endDate
+
+* user adds a new goal from `/goals` page..
+* he can add tasks inside that goal (optional) and track them
