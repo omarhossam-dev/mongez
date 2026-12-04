@@ -10,18 +10,12 @@ export default function Focus() {
   const [startTime, setStartTime] = useState('');
   const [endTime, setEndTime] = useState('');
   const [duration, setDuration] = useState(0); // seconds for now
+  const [firstRun, setFirstRun] = useState(true);
 
   const [status, setStatus] = useState('') // for errors
 
   const newSession = async () => {
     try {
-      if (!title) return;
-
-      const now = new Date()
-
-      setStartTime(now.toLocaleTimeString('en-US', { hour12: true })); // 8:29:25 PM
-      setDate(now.toLocaleDateString()) // "12/4/2026" or "4/12/2026"
-
       const id = await db.focusSessions.add({
         title,
         learnt,
@@ -55,6 +49,40 @@ export default function Focus() {
     return () => clearInterval(timerId) // clean on unmount.. why? so the timer doesn't work forever!
   }, [isRunning]) // we are tracking isRunning
 
+  function handleTimer(e) {
+    e.preventDefault()
+
+    if (firstRun) {
+      setFirstRun(false); // so it doesn't run again
+      const now = new Date()
+
+      setStartTime(now.toLocaleTimeString('en-US', { hour12: true })); // 8:29:25 PM
+      setDate(now.toLocaleDateString()) // "12/4/2026" or "4/12/2026"
+
+      setIsRunning(true);
+    } else {
+      setIsRunning(!isRunning)
+    }
+  }
+
+  async function finishTimer() {
+    setIsRunning(false);
+    setFirstRun(true);
+
+    const now2 = new Date();
+
+    setEndTime(now2.toLocaleTimeString('en-US', { hour12: true }));
+
+    console.log(`Done, Data:
+      title: ${title},
+      learnt: ${learnt},
+      startTime: ${startTime},
+      endTime: ${endTime},
+      date: ${date},
+      duration: ${duration}
+    `)
+  }
+
   return (
     <main>
       <section>
@@ -65,12 +93,14 @@ export default function Focus() {
             aria-required="true"
           />
 
-          <button onClick={(e) => {
-            e.preventDefault()
-            setIsRunning(!isRunning);
-          }}>{ isRunning ? "اوقف" : "ابدء" } الوقت</button>
+          <textarea value={learnt} onChange={(e) => setLearnt(e.target.value)} placeholder='اكتب ماذا تعلمت..'></textarea>
+
+          <button onClick={handleTimer}>{ isRunning ? "اوقف" : "ابدء" } الوقت</button>
         </form>
+
         <p>الوقت: {duration} ثانية</p>
+
+        <button onClick={finishTimer}>انتهيت ✅</button>
       </section>
     </main>
   )
