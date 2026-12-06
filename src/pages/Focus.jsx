@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { db } from '../db';
 import { useEffect } from 'react';
 
-export default function Focus() {
+export default function FocusPage() {
   const [title, setTitle] = useState('');
   const [learnt, setLearnt] = useState('');
   const [isRunning, setIsRunning] = useState(false);

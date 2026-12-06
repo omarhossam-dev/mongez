@@ -25,6 +25,7 @@ A lightweight, clean, and fully offline-first study companion designed to help s
 - **Styling:** Tailwind CSS 3
 - **Storage:** Dexie.js (IndexedDB wrapper)
 - **Package Manager:** pnpm
+- **Testing:** vitest
 - **Architecture:** Progressive Web App (PWA)
 
 ---
