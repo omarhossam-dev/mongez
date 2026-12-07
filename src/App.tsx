@@ -1,11 +1,11 @@
 import { BrowserRouter, Routes, Route, Outlet, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import HomePage from './pages/Home.jsx';
-import FocusPage from './pages/Focus.jsx';
-import StatsPage from './pages/Stats.jsx';
-import NotFoundPage from './pages/NotFound.jsx';
-import TopNavbar from './components/TopNavbar.jsx';
-import BottomNavbar from './components/BottomNavbar.jsx';
+import HomePage from './pages/Home';
+import FocusPage from './pages/Focus';
+import StatsPage from './pages/Stats';
+import NotFoundPage from './pages/NotFound';
+import TopNavbar from './components/TopNavbar';
+import BottomNavbar from './components/BottomNavbar';
 
 // إعدادات حركة خفيفة جداً تعتمد على GPU (Transform & Opacity) لضمان السرعة على كل الهواتف
 const pageVariants = {
