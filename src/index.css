@@ -15,7 +15,7 @@
   --color-accent: #f59e0b;        /* Gold / Amber 500 */
   --color-accent-dark: #b45309;   /* Gold / Amber 700 */
   --color-accent-light: #fef3c7;  /* Gold / Amber 100 */
-  --color-surface: #f2f2f288;
+  --color-surface: #f2f2f2;
   --color-border: #e2e8f0;
 
   /* HOMEPAGE */
@@ -26,6 +26,15 @@
   --color-danger: #ef4444;       /* أحمر للمهام الملحة (أقل من 5 أيام) */
   --color-danger-dark: #b91c1c;
   --color-danger-light: #fee2e2;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.15s ease-out forwards;
 }
 
 @keyframes floatWind {

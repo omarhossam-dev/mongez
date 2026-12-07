@@ -6,7 +6,7 @@ export default function TopNavbar() {
   const [coins, setCoins] = useState(3251);
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-[var(--color-surface)]/95 backdrop-blur-md border-b-2 border-[var(--color-border)] select-none">
+    <header className="sticky top-0 z-50 w-full bg-[var(--color-surface)] border-b-2 border-[var(--color-border)] select-none">
       <nav
         aria-label="الشريط العلوي الرئيسي"
         className="max-w-3xl mx-auto px-4 h-16 flex items-center justify-between"

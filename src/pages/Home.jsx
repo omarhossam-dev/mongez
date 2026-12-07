@@ -10,7 +10,7 @@ export default function HomePage() {
   ]);
 
   // حالة الفلتر النشط: 'all' | 'finished' | 'unfinished' | 'urgent'
-  const [filter, setFilter] = useState('unfinished');
+  const [filter, setFilter] = useState('all');
 
   // منطق تصفية المهام بناءً على الفلتر المحدد
   const filteredMissions = missions.filter((m) => {

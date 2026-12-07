@@ -38,7 +38,7 @@ export default function BottomNavbar() {
   return (
     <nav
       aria-label="شريط التنقل السفلي"
-      className="fixed bottom-0 right-0 left-0 z-50 bg-[var(--color-surface)]/95 backdrop-blur-md border-t-2 border-[var(--color-border)] px-4 py-2"
+      className="fixed bottom-0 right-0 left-0 z-50 bg-[var(--color-surface)] border-t-2 border-[var(--color-border)] px-4 py-2"
     >
       <div className="max-w-md mx-auto flex items-center justify-around">
         {navItems.map((item) => (
