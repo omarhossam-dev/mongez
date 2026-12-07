@@ -17,6 +17,24 @@
   --color-accent-light: #fef3c7;  /* Gold / Amber 100 */
   --color-surface: #f2f2f288;
   --color-border: #e2e8f0;
+
+  /* HOMEPAGE */
+  --color-success: #10b981;      /* أخضر للمهام المنجزة */
+  --color-success-dark: #047857;
+  --color-success-light: #d1fae5;
+  
+  --color-danger: #ef4444;       /* أحمر للمهام الملحة (أقل من 5 أيام) */
+  --color-danger-dark: #b91c1c;
+  --color-danger-light: #fee2e2;
+}
+
+@keyframes floatWind {
+  0%, 100% { transform: translateX(0px); }
+  50% { transform: translateX(-18px); }
+}
+
+.animate-wind {
+  animation: floatWind 4s ease-in-out infinite;
 }
 
 /* تطبيق خط Cairo الافتراضي للنصوص */

@@ -25,7 +25,7 @@ Create missions, complete subtasks, earn coins, unlock themes, and watch your pr
 - Track your study and productivity time.
 - Review your focus history.
 
-### 🪙 Rewards & Gamification
+### 🎁 Rewards & Gamification
 - Earn coins by completing missions.
 - Spend coins to unlock beautiful themes.
 - Customize your app icon.
@@ -46,7 +46,6 @@ Create missions, complete subtasks, earn coins, unlock themes, and watch your pr
 ### 📱 Built for Everyone
 - Mobile-first and responsive design.
 - Progressive Web App (PWA).
-- Arabic and English support.
 - Full RTL support for Arabic.
 
 ---

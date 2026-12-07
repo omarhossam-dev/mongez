@@ -7,7 +7,6 @@ import NotFoundPage from './pages/NotFound.jsx';
 import TopNavbar from './components/TopNavbar.jsx';
 import BottomNavbar from './components/BottomNavbar.jsx';
 
-// حركات متجاوبة ومناسبة لاتجاه اليمين لليسار (RTL) بدون تسبب في شريط تمرير أفقي
 const variants = {
   initial: { opacity: 0, y: 15, scale: 0.99 },
   animate: { opacity: 1, y: 0, scale: 1 },
@@ -18,11 +17,10 @@ function Layout() {
   const location = useLocation();
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col overflow-x-hidden font-sans" dir="rtl">
+    <div className="min-h-screen bg-slate-50 flex flex-col font-sans" dir="rtl">
       <TopNavbar />
       
-      {/* حاوية المحتوى مع مسافة آمنة للأشرطة العلوية والسفلية الثابتة */}
-      <main className="flex-1 w-full max-w-3xl mx-auto px-4 pt-4 pb-24">
+      <main className="flex-1 w-full max-w-3xl mx-auto px-4 pt-4 pb-28 overflow-x-clip">
         <AnimatePresence mode="wait">
           <motion.div
             key={location.pathname}
