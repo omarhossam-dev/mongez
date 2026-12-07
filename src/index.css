@@ -2,6 +2,13 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-  overflow-x: hidden;
+:root {
+  --color-primary: #4f46e5;       /* Indigo 600 */
+  --color-primary-dark: #3730a3;  /* Indigo 800 */
+  --color-primary-light: #eef2ff; /* Indigo 50 */
+  --color-accent: #f59e0b;        /* Gold / Amber 500 */
+  --color-accent-dark: #b45309;   /* Gold / Amber 700 */
+  --color-accent-light: #fef3c7;  /* Gold / Amber 100 */
+  --color-surface: #f2f2f288;
+  --color-border: #e2e8f0;
 }
