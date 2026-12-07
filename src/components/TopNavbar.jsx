@@ -31,10 +31,10 @@ export default function TopNavbar() {
           className="flex items-center gap-2.5 sm:gap-3"
         >
           {/* الحماس / الستريك */}
-          <button
-            type="button"
+          <Link
             aria-label={`أيام الحماس المتتالية: ${streak} أيام`}
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-2xl bg-[var(--color-primary-light)]/70 border-2 border-[var(--color-primary)]/20 border-b-4 hover:bg-[var(--color-primary-light)] active:translate-y-0.5 active:border-b-2 transition-all cursor-pointer"
+            to="/stats"
           >
             <svg
               aria-hidden="true"
@@ -57,13 +57,14 @@ export default function TopNavbar() {
             >
               {streak}
             </span>
-          </button>
+          </Link>
 
           {/* العملات */}
-          <button
+          <Link
             type="button"
             aria-label={`رصيد العملات الذهبية: ${coins} عملة`}
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-2xl bg-[var(--color-accent-light)]/70 border-2 border-[var(--color-accent)]/40 border-b-4 hover:bg-[var(--color-accent-light)] active:translate-y-0.5 active:border-b-2 transition-all cursor-pointer"
+            to="/store"
           >
             <svg
               aria-hidden="true"
@@ -101,7 +102,7 @@ export default function TopNavbar() {
             >
               {coins}
             </span>
-          </button>
+          </Link>
         </div>
       </nav>
     </header>

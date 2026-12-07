@@ -1,3 +1,9 @@
+@import "@fontsource/tajawal/700.css";
+@import "@fontsource/tajawal/900.css";
+@import "@fontsource/cairo/400.css";
+@import "@fontsource/cairo/600.css";
+@import "@fontsource/cairo/700.css";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -11,4 +17,14 @@
   --color-accent-light: #fef3c7;  /* Gold / Amber 100 */
   --color-surface: #f2f2f288;
   --color-border: #e2e8f0;
+}
+
+/* تطبيق خط Cairo الافتراضي للنصوص */
+body {
+  font-family: 'Cairo', sans-serif;
+}
+
+/* تطبيق خط Tajawal العريض على العناوين لتصميم مميز */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Tajawal', sans-serif;
 }
