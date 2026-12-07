@@ -42,3 +42,21 @@ what can I do?
 
 * user adds a new goal from `/goals` page..
 * he can add tasks inside that goal (optional) and track them
+
+---
+
+## new features
+
+- replace goals with missions
+- add missions and sub tasks inside them and track your progress
+- streak page shows daily focus hours and finished missions this month
+
+### new design
+
+topnav: logo (right) - left: coins (onClick -> to store) - streak days
+bottomnav: Home - Focus time - Calendar
+
+what should store do?? but new themes with your gold!
+
+* missions should be like games
+* focus page should be also like a distract free page game
