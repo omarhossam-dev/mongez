@@ -1,11 +1,11 @@
 import { BrowserRouter, Routes, Route, Outlet, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import HomePage from './pages/Home';
-import FocusPage from './pages/Focus';
 import StatsPage from './pages/Stats';
 import NotFoundPage from './pages/NotFound';
 import TopNavbar from './components/TopNavbar';
 import BottomNavbar from './components/BottomNavbar';
+import NewMissionPage from './pages/NewMission';
 
 // إعدادات حركة خفيفة جداً تعتمد على GPU (Transform & Opacity) لضمان السرعة على كل الهواتف
 const pageVariants = {
@@ -53,7 +53,7 @@ export default function App() {
       <Routes>
         <Route element={<Layout />}>
           <Route path="/" element={<HomePage />} />
-          <Route path="/focus" element={<FocusPage />} />
+          <Route path="/mission/new" element={<NewMissionPage />} />
           <Route path="/stats" element={<StatsPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
