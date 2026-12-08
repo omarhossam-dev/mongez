@@ -83,11 +83,9 @@ Every small achievement takes you closer to your goals.
 
 ## 🌱 Future Plans
 
-- 🏅 Badges and achievements.
-- 🔥 Daily streaks.
-- 🎁 More unlockable rewards.
-- 📊 More detailed productivity statistics.
-- ✨ Additional customization options.
+- 🏅 Badges and milestone achievements
+- 📅 Richer historical calendars and deeper analytics
+- 🎨 Even more themes and customization options
 
 ---
 
@@ -114,5 +112,6 @@ Mongez is open-source software licensed under the [MIT License](LICENSE).
 <p align="center">
   💜 Made with passion for students (any anyone) who want to get things done.
   <br/>
-  [Mongez — مُنجز](https://mongez-app.surge.sh)
+  <a href="https://mongez-app.surge.sh" target="_blank">Mongez — مُنجز</a>
+  <strong>Developed by <a href="https://www.github.com/omarhossam-dev" target="_blank">Omar Hossam</a></strong>
 </p>
