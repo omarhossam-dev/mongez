@@ -1,69 +1,71 @@
 # 💜 Mongez — مُنجز
 
-**Turn your goals into missions. Make every minute count.** 🎮
+**Turn your goals into missions. Make every minute count.** 🎮✨
 
-Mongez is a free, open-source, offline-first productivity app designed to help students build better habits, stay focused, and accomplish their goals through a fun, game-inspired experience.
+**Mongez (مُنجز)** is a lightweight, offline-first productivity Progressive Web App (PWA) crafted for students who want to organize their study goals, stay focused, and build consistent habits through a playful, game-inspired experience—optimized to run smoothly even on lower-end mobile devices.
 
-Create missions, complete subtasks, earn coins, unlock themes, and watch your progress grow — one mission at a time!
-
-**منجز** هو تطبيق مجاني ومفتوح المصدر يساعد الطلاب على تنظيم مهامهم، وتحسين تركيزهم، وتحقيق أهدافهم بطريقة ممتعة تشبه الألعاب، مع إمكانية الاستخدام بدون إنترنت.
+**مُنجز** هو تطبيق ويب تقدمي (**PWA**) مجاني ومفتوح المصدر يعمل **دون إنترنت**، مصمم لمساعدة الطلاب على تنظيم مهامهم، وزيادة تركيزهم، وتحقيق أهدافهم بأسلوب ألعاب ممتع وسريع الاستجابة حتى على الهواتف ذات الإمكانيات المحدودة.
 
 ---
 
-## ✨ Features
+## 🌟 What's Included in v1.0
 
-### 🎯 Missions
-- Create missions with custom titles and deadlines.
-- Break big missions into smaller subtasks.
-- Automatically organize missions.
-- Explore your missions through a beautiful, level-based path.
-- Open each mission to view its details and progress.
+### 🗺️ Mission Path & Subtasks
+- **Duolingo-inspired mission path** on the home screen with clean circular nodes and urgency cues as deadlines approach.
+- **Create & manage missions (`/mission/new` & `/mission/:id`)** with character-limited titles for clean circular badges, descriptions, goal deadlines, subtasks with checkboxes, progress bars, inline editing, and safe deletion.
+- **First-run onboarding (`/welcome`)** introducing how the app works in simple steps on first launch.
 
-### ⏱️ Focus Time
-- Distraction-free focus timer.
-- Connect a focus session to an existing mission.
-- Track your study and productivity time.
-- Review your focus history.
+### ⏱️ Focus Timer & Custom Topics
+- **Distraction-free focus timer (`/focus`)** with preset durations, media-style controls, and live persistence.
+- **Task-linked or free focus:** attach sessions to open subtasks (accumulating focus minutes) or study a custom topic of your choice.
 
-### 🎁 Rewards & Gamification
-- Earn coins by completing missions.
-- Spend coins to unlock beautiful themes.
-- Customize your app icon.
-- Level up as you complete more missions.
-- Badges and achievements are planned for future releases!
+### 🪙 Coins, Streaks & Theme Store
+- **Coin rewards:** earn **+20 coins** on mission completion and **+10 coins** per completed hour of focus.
+- **Daily streak tracking** and live balances synced in the top bar.
+- **Theme Store (`/store`)** to unlock and switch color themes powered by lightweight CSS variables—giving your earned coins real visual payoff.
 
-### 📅 Progress Calendar
-- View your monthly focus hours.
-- Track completed missions.
-- See your productivity progress over time.
+### 📊 Stats & Daily Focus Chart
+- **Stats dashboard (`/stats`)** tracking total coins, daily streak, completed missions, and total focus minutes.
+- **Daily focus chart** visualizing your recent daily focus minutes cleanly in SVG.
 
-### 🔒 Privacy & Offline
-- Fully offline-first experience.
-- No account or sign-in required.
-- Your data stays locally on your device.
-- Powered by Dexie.js and IndexedDB.
-
-### 📱 Built for Everyone
-- Mobile-first and responsive design.
-- Progressive Web App (PWA).
-- Full RTL support for Arabic.
+### ⚡ Offline-First PWA & Low-End Device Care
+- **Local-first storage** via **Dexie.js** and **IndexedDB**—no sign-in required, instant local reads/writes, and full offline functionality.
+- **Installable PWA** via `vite-plugin-pwa` with precached app shell assets and Android/iOS install guidance.
+- **Full Arabic RTL layout** with modular UI components, testable composables, and **Vitest** unit tests.
 
 ---
 
 ## 🛠️ Tech Stack
 
-| Technology | Purpose |
+| Layer / Area | Technology |
 |---|---|
-| React.js | Frontend |
-| React Router | Navigation |
-| Tailwind CSS 3 | Styling |
-| Dexie.js | Local database |
-| IndexedDB | Offline storage |
-| pnpm | Package manager |
-| Vitest | Testing |
-| PWA | App experience |
+| Frontend & Build | React, Vite, TypeScript |
+| Routing | React Router |
+| Styling & Themes | Tailwind CSS, CSS Custom Properties (Variables) |
+| Animations | Framer Motion |
+| Local Database | Dexie.js + IndexedDB |
+| PWA & Offline | `vite-plugin-pwa` (Web App Manifest + Service Worker) |
+| Testing | Vitest |
+| Package Manager | pnpm |
 
 ---
+
+## 🚀 Getting Started
+
+```bash
+# Install dependencies
+pnpm install
+
+# Start development server
+pnpm dev
+
+# Run unit tests
+pnpm test
+
+# Build production PWA bundle and preview offline
+pnpm build
+pnpm preview
+```
 
 ## 🎮 The Mongez Philosophy
 
@@ -112,5 +114,5 @@ Mongez is open-source software licensed under the [MIT License](LICENSE).
 <p align="center">
   💜 Made with passion for students (any anyone) who want to get things done.
   <br/>
-  <strong>Mongez — مُنجز</strong>
+  [Mongez — مُنجز](https://mongez-app.surge.sh)
 </p>
