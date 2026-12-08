@@ -1,13 +1,17 @@
+import { useLiveQuery } from "dexie-react-hooks";
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { db } from "../db/db";
+import { calculateRemainingDays } from "../composables/useMissionHelpers";
 
 export default function HomePage() {
-  const [missions, setMissions] = useState([
-    { id: 1, title: 'انهاء واجب الرياضيات', finished: true, remainingDays: 15 },
-    { id: 2, title: 'مذاكرة اخر فصل فيزياء', finished: false, remainingDays: 3 },
-    { id: 3, title: 'امتحان العربي القادم', finished: false, remainingDays: 0 },
-    { id: 4, title: 'مشروع البرمجة النهائي', finished: false, remainingDays: 12 },
-  ]);
+  const rawMissions = useLiveQuery(() => db.missions.toArray(), []);
+  const missions = (rawMissions ?? []).map((m) => ({
+    id: m.id!,
+    title: m.title,
+    finished: m.finished,
+    remainingDays: calculateRemainingDays(m.deadline),
+  }));
 
   // حالة الفلتر النشط: 'all' | 'finished' | 'unfinished' | 'urgent'
   const [filter, setFilter] = useState('all');

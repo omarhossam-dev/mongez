@@ -5,7 +5,7 @@ export class AppDatabase extends Dexie {
   missions!: Table<Mission, number>;
   tasks!: Table<SubTask, number>;
   focusSessions!: Table<FocusSession, number>;
-  userState!: Table<UserState, string>;
+  userStats!: Table<UserState, string>;
 
   constructor() {
     super('MongezAppDB');
