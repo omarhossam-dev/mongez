@@ -26,6 +26,7 @@ export interface FocusSession {
   durationMinutes: number;
   coinsEarned: number;
   completedAt: string;
+  customTopic?: string;
 }
 
 export interface UserState {

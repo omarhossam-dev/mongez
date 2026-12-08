@@ -1,9 +1,11 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
+import { db } from "../db/db";
+import { useLiveQuery } from "dexie-react-hooks";
 
 export default function TopNavbar() {
-  const [streak, setStreak] = useState(7);
-  const [coins, setCoins] = useState(3251);
+  const stats = useLiveQuery(() => db.userStats.get("main"), []);
+  const streak = stats?.streak ?? 0;
+  const coins = stats?.coins ?? 0;
 
   return (
     <header className="sticky top-0 z-50 w-full bg-[var(--color-surface)] border-b-2 border-[var(--color-border)] select-none">

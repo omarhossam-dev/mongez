@@ -7,6 +7,8 @@ import TopNavbar from './components/TopNavbar';
 import BottomNavbar from './components/BottomNavbar';
 import NewMissionPage from './pages/NewMission';
 import MissionDetailPage from './pages/MissionDetail';
+import { Focus } from 'lucide-react';
+import FocusPage from './pages/Focus';
 
 // إعدادات حركة خفيفة جداً تعتمد على GPU (Transform & Opacity) لضمان السرعة على كل الهواتف
 const pageVariants = {
@@ -56,6 +58,7 @@ export default function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/mission/new" element={<NewMissionPage />} />
           <Route path="/mission/:id" element={<MissionDetailPage />} />
+          <Route path="/focus" element={<FocusPage />} />
           <Route path="/stats" element={<StatsPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
