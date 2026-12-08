@@ -107,3 +107,7 @@ there should be coins system... mission done = +20 coin, focus +1 hour done = +1
 
 we are developing one by one... we are adding packages as we go to make it production ready
 
+---
+- split the UI into reusable components
+- add composables
+- typescript types will be in src/types
