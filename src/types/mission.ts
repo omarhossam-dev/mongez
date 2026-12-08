@@ -34,4 +34,6 @@ export interface UserState {
   coins: number;
   streak: number;
   lastActiveDate: string;
+  unlockedThemes?: string[]; 
+  activeThemeId?: string;
 }
