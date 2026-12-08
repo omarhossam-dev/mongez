@@ -10,6 +10,7 @@ import MissionDetailPage from './pages/MissionDetail';
 import { Focus } from 'lucide-react';
 import FocusPage from './pages/Focus';
 import StorePage from './pages/Store';
+import WelcomePage from './pages/Welcome';
 
 // إعدادات حركة خفيفة جداً تعتمد على GPU (Transform & Opacity) لضمان السرعة على كل الهواتف
 const pageVariants = {
@@ -60,6 +61,7 @@ export default function App() {
           <Route path="/mission/new" element={<NewMissionPage />} />
           <Route path="/mission/:id" element={<MissionDetailPage />} />
           <Route path="/focus" element={<FocusPage />} />
+          <Route path="/welcome" element={<WelcomePage />} />
           <Route path="/stats" element={<StatsPage />} />
           <Route path="/store" element={<StorePage />} />
           <Route path="*" element={<NotFoundPage />} />

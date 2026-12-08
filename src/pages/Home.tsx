@@ -1,10 +1,19 @@
 import { useLiveQuery } from "dexie-react-hooks";
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import { db } from "../db/db";
 import { calculateRemainingDays } from "../composables/useMissionHelpers";
+import { hasSeenOnboarding } from "./Welcome";
 
 export default function HomePage() {
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (!hasSeenOnboarding()) {
+      navigate('/welcome', { replace: true });
+    }
+  }, [navigate]);
+
   const rawMissions = useLiveQuery(() => db.missions.toArray(), []);
   const missions = (rawMissions ?? []).map((m) => ({
     id: m.id!,
