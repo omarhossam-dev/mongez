@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { Play, Pause, Square, Sparkles } from 'lucide-react';
@@ -6,6 +6,10 @@ import { db } from '../db/db';
 import TextInput from '../components/ui/TextInput';
 import ActionButton from '../components/ui/ActionButton';
 import { saveFocusSession } from '../composables/useFocusAndStats';
+import {
+  requestFocusNotificationPermission,
+  showFocusCompleteNotification,
+} from '../composables/useFocusNotification';
 
 const PRESET_MINUTES = [15, 25, 45, 60];
 
@@ -31,6 +35,12 @@ export default function FocusPage() {
   const [secondsLeft, setSecondsLeft] = useState(25 * 60);
   const [isRunning, setIsRunning] = useState(false);
   const [statusMessage, setStatusMessage] = useState('');
+  const notifiedForRunRef = useRef(false);
+
+  const activeTopicLabel =
+    selectedTaskId !== 'custom'
+      ? (openTasks ?? []).find((t) => t.id === selectedTaskId)?.title
+      : customTopic.trim() || undefined;
 
   useEffect(() => {
     if (initialTaskId) {
@@ -54,8 +64,28 @@ export default function FocusPage() {
     return () => window.clearInterval(timer);
   }, [isRunning]);
 
+  useEffect(() => {
+    if (secondsLeft === 0 && !notifiedForRunRef.current) {
+      notifiedForRunRef.current = true;
+      showFocusCompleteNotification(activeTopicLabel);
+    }
+  }, [secondsLeft, activeTopicLabel]);
+
+  const handleToggleTimer = async () => {
+    if (!isRunning) {
+      if (secondsLeft === targetMinutes * 60) {
+        notifiedForRunRef.current = false;
+      }
+      await requestFocusNotificationPermission();
+      setIsRunning(true);
+    } else {
+      setIsRunning(false);
+    }
+  };
+
   const handleSelectPreset = (mins: number) => {
     setIsRunning(false);
+    notifiedForRunRef.current = false;
     setTargetMinutes(mins);
     setSecondsLeft(mins * 60);
     setStatusMessage('');
@@ -63,6 +93,7 @@ export default function FocusPage() {
 
   const handleFinishAndSave = async () => {
     setIsRunning(false);
+    notifiedForRunRef.current = false;
     const totalSeconds = targetMinutes * 60;
     const elapsedSeconds = Math.max(60, totalSeconds - secondsLeft);
     const elapsedMinutes = Math.max(1, Math.round(elapsedSeconds / 60));
@@ -174,7 +205,7 @@ export default function FocusPage() {
           <ActionButton
             type="button"
             variant="primary"
-            onClick={() => setIsRunning((prev) => !prev)}
+            onClick={handleToggleTimer}
             aria-label={isRunning ? 'إيقاف المؤقت مؤقتاً' : 'بدء جلسة التركيز'}
             className="px-6 py-3.5 text-base min-w-36"
           >
