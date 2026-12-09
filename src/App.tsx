@@ -7,10 +7,10 @@ import TopNavbar from './components/TopNavbar';
 import BottomNavbar from './components/BottomNavbar';
 import NewMissionPage from './pages/NewMission';
 import MissionDetailPage from './pages/MissionDetail';
-import { Focus } from 'lucide-react';
 import FocusPage from './pages/Focus';
 import StorePage from './pages/Store';
 import WelcomePage from './pages/Welcome';
+import PwaInstallBanner from './components/ui/PwaBannerInstall';
 
 // إعدادات حركة خفيفة جداً تعتمد على GPU (Transform & Opacity) لضمان السرعة على كل الهواتف
 const pageVariants = {
@@ -42,6 +42,7 @@ function Layout() {
             transition={pageTransition}
             className="w-full"
           >
+            <PwaInstallBanner />
             <Outlet />
           </motion.div>
         </AnimatePresence>
