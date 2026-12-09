@@ -27,7 +27,7 @@ export const APP_THEMES: AppTheme[] = [
   {
     id: 'emerald-sun',
     name: 'واحة الزمرد والشمس',
-    price: 40,
+    price: 120,
     primary: '#059669',
     primaryDark: '#065f46',
     primaryLight: '#d1fae5',
@@ -38,7 +38,7 @@ export const APP_THEMES: AppTheme[] = [
   {
     id: 'berry-violet',
     name: 'شفق التوت والبنفسج',
-    price: 60,
+    price: 180,
     primary: '#9333ea',
     primaryDark: '#6b21a8',
     primaryLight: '#f3e8ff',
@@ -49,7 +49,7 @@ export const APP_THEMES: AppTheme[] = [
   {
     id: 'ocean-amber',
     name: 'موج المحيط والعنبر',
-    price: 80,
+    price: 240,
     primary: '#0284c7',
     primaryDark: '#075985',
     primaryLight: '#e0f2fe',
